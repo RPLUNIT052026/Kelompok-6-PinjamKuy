@@ -1,0 +1,1010 @@
+[
+ {
+  "grp": "AU",
+  "id": "BB-AU-01",
+  "kls": "Valid",
+  "input": "Login budi@pinjamkuy.id / user12345",
+  "expected": "200, data pengguna tanpa password",
+  "actual": "HTTP 200, tanpa field password",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-02",
+  "kls": "Invalid",
+  "input": "Login dengan password salah",
+  "expected": "401",
+  "actual": "HTTP 401",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-03",
+  "kls": "Invalid",
+  "input": "Login dengan email tidak terdaftar",
+  "expected": "401 (pesan sama dengan password salah)",
+  "actual": "HTTP 401: Email atau password salah",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-04",
+  "kls": "Invalid",
+  "input": "Login dengan body kosong",
+  "expected": "401",
+  "actual": "HTTP 401",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-05",
+  "kls": "Invalid",
+  "input": "POST dengan Content-Type bukan JSON",
+  "expected": "415",
+  "actual": "HTTP 415",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-06",
+  "kls": "Valid",
+  "input": "Registrasi semua field valid",
+  "expected": "201",
+  "actual": "HTTP 201",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-07",
+  "kls": "Invalid",
+  "input": "Registrasi dengan email yang sudah dipakai",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-08",
+  "kls": "Invalid",
+  "input": "Format email salah (\"bukan-email\")",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-09",
+  "kls": "BVA bawah",
+  "input": "Password 7 karakter",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-10",
+  "kls": "BVA bawah",
+  "input": "Password 8 karakter",
+  "expected": "201",
+  "actual": "HTTP 201",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-11",
+  "kls": "BVA atas",
+  "input": "Password 72 karakter",
+  "expected": "201",
+  "actual": "HTTP 201",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-12",
+  "kls": "BVA atas",
+  "input": "Password 73 karakter",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-13",
+  "kls": "Invalid",
+  "input": "Nama kosong",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-14",
+  "kls": "BVA atas",
+  "input": "Nama 100 karakter",
+  "expected": "201",
+  "actual": "HTTP 201",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-15",
+  "kls": "BVA atas",
+  "input": "Nama 101 karakter",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-16",
+  "kls": "Invalid",
+  "input": "Nomor HP berisi huruf",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-17",
+  "kls": "BVA bawah",
+  "input": "Nomor HP 7 digit",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-18",
+  "kls": "BVA bawah",
+  "input": "Nomor HP 8 digit",
+  "expected": "201",
+  "actual": "HTTP 201",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-19",
+  "kls": "Keamanan",
+  "input": "Registrasi dengan \"role\":\"admin\" dalam body",
+  "expected": "201, tetapi peran tetap user",
+  "actual": "peran = user",
+  "status": "PASS"
+ },
+ {
+  "grp": "AU",
+  "id": "BB-AU-20",
+  "kls": "Valid",
+  "input": "Logout lalu akses /me",
+  "expected": "data = null setelah logout",
+  "actual": "data = null",
+  "status": "PASS"
+ },
+ {
+  "grp": "KT",
+  "id": "BB-KT-01",
+  "kls": "Valid",
+  "input": "Buka katalog tanpa login",
+  "expected": "200, 6 barang contoh",
+  "actual": "HTTP 200, 6 barang",
+  "status": "PASS"
+ },
+ {
+  "grp": "KT",
+  "id": "BB-KT-02",
+  "kls": "Valid",
+  "input": "Cari kata \"kamera\"",
+  "expected": "Hanya barang yang cocok",
+  "actual": "1 hasil: Kamera Mirrorless Sony A6000",
+  "status": "PASS"
+ },
+ {
+  "grp": "KT",
+  "id": "BB-KT-03",
+  "kls": "Invalid",
+  "input": "Cari kata yang tidak ada (\"zzzz\")",
+  "expected": "200, daftar kosong",
+  "actual": "HTTP 200, 0 hasil",
+  "status": "PASS"
+ },
+ {
+  "grp": "KT",
+  "id": "BB-KT-04",
+  "kls": "Keamanan",
+  "input": "Cari dengan karakter khusus \"%\" dan \"_\"",
+  "expected": "Tidak dianggap wildcard, hasil kosong",
+  "actual": "HTTP 200, 0 hasil",
+  "status": "PASS"
+ },
+ {
+  "grp": "KT",
+  "id": "BB-KT-05",
+  "kls": "Keamanan",
+  "input": "Cari dengan injeksi SQL (' OR 1=1 --)",
+  "expected": "Diperlakukan sebagai teks, hasil kosong",
+  "actual": "HTTP 200, 0 hasil",
+  "status": "PASS"
+ },
+ {
+  "grp": "KT",
+  "id": "BB-KT-06",
+  "kls": "Valid",
+  "input": "Filter kategori Fotografi",
+  "expected": "Hanya barang kategori itu",
+  "actual": "1 barang, semua Fotografi",
+  "status": "PASS"
+ },
+ {
+  "grp": "KT",
+  "id": "BB-KT-07",
+  "kls": "Valid",
+  "input": "Detail barang #1",
+  "expected": "200 + daftar tanggal terisi + ulasan",
+  "actual": "HTTP 200",
+  "status": "PASS"
+ },
+ {
+  "grp": "KT",
+  "id": "BB-KT-08",
+  "kls": "Invalid",
+  "input": "Detail barang yang tidak ada (#9999)",
+  "expected": "404",
+  "actual": "HTTP 404",
+  "status": "PASS"
+ },
+ {
+  "grp": "KT",
+  "id": "BB-KT-09",
+  "kls": "Invalid",
+  "input": "Barang Saya (mine=1) tanpa login",
+  "expected": "401",
+  "actual": "HTTP 401",
+  "status": "PASS"
+ },
+ {
+  "grp": "KT",
+  "id": "BB-KT-10",
+  "kls": "Valid",
+  "input": "Barang Saya sebagai Budi",
+  "expected": "Hanya barang milik Budi",
+  "actual": "3 barang milik Budi",
+  "status": "PASS"
+ },
+ {
+  "grp": "BR",
+  "id": "BB-BR-01",
+  "kls": "Valid",
+  "input": "Tambah barang lengkap",
+  "expected": "201",
+  "actual": "HTTP 201",
+  "status": "PASS"
+ },
+ {
+  "grp": "BR",
+  "id": "BB-BR-02",
+  "kls": "Invalid",
+  "input": "Tambah barang tanpa login",
+  "expected": "401",
+  "actual": "HTTP 401",
+  "status": "PASS"
+ },
+ {
+  "grp": "BR",
+  "id": "BB-BR-03",
+  "kls": "Invalid",
+  "input": "Nama barang kosong",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "BR",
+  "id": "BB-BR-04",
+  "kls": "BVA bawah",
+  "input": "Harga 0",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "BR",
+  "id": "BB-BR-05",
+  "kls": "BVA bawah",
+  "input": "Harga 1",
+  "expected": "201",
+  "actual": "HTTP 201",
+  "status": "PASS"
+ },
+ {
+  "grp": "BR",
+  "id": "BB-BR-06",
+  "kls": "BVA atas",
+  "input": "Harga 100.000.000",
+  "expected": "201",
+  "actual": "HTTP 201",
+  "status": "PASS"
+ },
+ {
+  "grp": "BR",
+  "id": "BB-BR-07",
+  "kls": "BVA atas",
+  "input": "Harga 100.000.001",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "BR",
+  "id": "BB-BR-08",
+  "kls": "Invalid",
+  "input": "Harga berupa teks (\"murah\")",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "BR",
+  "id": "BB-BR-09",
+  "kls": "Invalid",
+  "input": "Kondisi tidak dikenal (\"rusak\")",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "BR",
+  "id": "BB-BR-10",
+  "kls": "Invalid",
+  "input": "Kategori tidak ada (id 999)",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "BR",
+  "id": "BB-BR-11",
+  "kls": "Keamanan",
+  "input": "URL foto \"javascript:alert(1)\"",
+  "expected": "422 (hanya http/https)",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "BR",
+  "id": "BB-BR-12",
+  "kls": "Valid",
+  "input": "URL foto https valid",
+  "expected": "201",
+  "actual": "HTTP 201",
+  "status": "PASS"
+ },
+ {
+  "grp": "BR",
+  "id": "BB-BR-13",
+  "kls": "Keamanan",
+  "input": "Nama barang berisi tag HTML",
+  "expected": "Tersimpan sebagai teks apa adanya (ditampilkan lewat textContent)",
+  "actual": "HTTP 201, teks utuh",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-01",
+  "kls": "Valid",
+  "input": "Dani ajukan barang #4 (Bor, Rp30.000) 3 hari",
+  "expected": "201, total = 3 x 30.000 = 90.000, status menunggu",
+  "actual": "HTTP 201, total 90000, menunggu",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-02",
+  "kls": "BVA bawah",
+  "input": "Tanggal mulai = tanggal selesai (1 hari)",
+  "expected": "201, total = 1 hari",
+  "actual": "HTTP 201, total 60000",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-03",
+  "kls": "BVA atas",
+  "input": "Lama pinjam tepat 30 hari",
+  "expected": "201",
+  "actual": "HTTP 201",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-04",
+  "kls": "BVA atas",
+  "input": "Lama pinjam 31 hari",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-05",
+  "kls": "BVA bawah",
+  "input": "Tanggal mulai hari ini",
+  "expected": "201",
+  "actual": "HTTP 201",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-06",
+  "kls": "BVA bawah",
+  "input": "Tanggal mulai kemarin",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-07",
+  "kls": "Invalid",
+  "input": "Tanggal selesai sebelum tanggal mulai",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-08",
+  "kls": "Invalid",
+  "input": "Format tanggal salah (\"5-12-2026\")",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-09",
+  "kls": "Invalid",
+  "input": "Tanggal tidak ada di kalender (30 Februari)",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-10",
+  "kls": "Invalid",
+  "input": "Tanggal kosong",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-11",
+  "kls": "Invalid",
+  "input": "Barang tidak ada (#9999)",
+  "expected": "404",
+  "actual": "HTTP 404",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-12",
+  "kls": "Invalid",
+  "input": "item_id bukan angka",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-13",
+  "kls": "Invalid",
+  "input": "Ajukan tanpa login",
+  "expected": "401",
+  "actual": "HTTP 401",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-14",
+  "kls": "Aturan bisnis",
+  "input": "Pemilik meminjam barangnya sendiri",
+  "expected": "403",
+  "actual": "HTTP 403",
+  "status": "PASS"
+ },
+ {
+  "grp": "PJ",
+  "id": "BB-PJ-15",
+  "kls": "Aturan bisnis",
+  "input": "Ajukan ulang rentang yang sama saat pengajuan masih menunggu",
+  "expected": "409",
+  "actual": "HTTP 409",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-01",
+  "kls": "Keamanan",
+  "input": "Peminjam mencoba menyetujui pengajuannya sendiri",
+  "expected": "403",
+  "actual": "HTTP 403",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-02",
+  "kls": "Keamanan",
+  "input": "Pemilik barang lain (Budi) menyetujui pengajuan barang Sari",
+  "expected": "403",
+  "actual": "HTTP 403",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-03",
+  "kls": "Invalid",
+  "input": "Aksi tidak dikenal (\"hapus\")",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-04",
+  "kls": "Invalid",
+  "input": "Pengajuan tidak ada (#9999)",
+  "expected": "404",
+  "actual": "HTTP 404",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-05",
+  "kls": "Aturan bisnis",
+  "input": "Kontak peminjam belum terlihat sebelum disetujui",
+  "expected": "Field kontak tidak ada",
+  "actual": "kontak_peminjam ada? false",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-06",
+  "kls": "Aturan bisnis",
+  "input": "Urutan salah: serahkan sebelum disetujui",
+  "expected": "409",
+  "actual": "HTTP 409",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-07",
+  "kls": "Valid",
+  "input": "Pemilik menyetujui pengajuan",
+  "expected": "200, status disetujui",
+  "actual": "HTTP 200, disetujui",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-08",
+  "kls": "Aturan bisnis",
+  "input": "Kontak terlihat setelah disetujui (kedua pihak)",
+  "expected": "Pemilik melihat HP peminjam, peminjam melihat HP pemilik",
+  "actual": "peminjam=081200000004, pemilik=081200000003",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-09",
+  "kls": "Aturan bisnis",
+  "input": "Setujui dua kali",
+  "expected": "409",
+  "actual": "HTTP 409",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-10",
+  "kls": "Aturan bisnis",
+  "input": "Pengajuan lain pada tanggal bentrok dengan yang sudah disetujui",
+  "expected": "409",
+  "actual": "HTTP 409",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-11",
+  "kls": "Aturan bisnis",
+  "input": "Tanggal terisi muncul di detail barang",
+  "expected": "booked berisi rentang tanggal",
+  "actual": "1 rentang",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-12",
+  "kls": "Valid",
+  "input": "Serahkan barang",
+  "expected": "200, status dipinjam, barang jadi \"dipinjam\"",
+  "actual": "dipinjam; barang dipinjam",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-13",
+  "kls": "Valid",
+  "input": "Kembalikan barang",
+  "expected": "200, status selesai, barang jadi \"tersedia\"",
+  "actual": "selesai; barang tersedia",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-14",
+  "kls": "Valid",
+  "input": "Tolak pengajuan",
+  "expected": "200, status ditolak",
+  "actual": "ditolak",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-15",
+  "kls": "Aturan bisnis",
+  "input": "Setujui pengajuan yang sudah ditolak",
+  "expected": "409",
+  "actual": "HTTP 409",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-16",
+  "kls": "Aturan bisnis",
+  "input": "Barang masih dipinjam: serahkan pengajuan kedua",
+  "expected": "409",
+  "actual": "HTTP 409",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-17",
+  "kls": "Valid",
+  "input": "Riwayat peminjam & permintaan masuk dapat dimuat",
+  "expected": "200",
+  "actual": "riwayat 5, masuk 6",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-18",
+  "kls": "Invalid",
+  "input": "Filter status tidak dikenal pada permintaan masuk",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "PS",
+  "id": "BB-PS-19",
+  "kls": "Valid",
+  "input": "Filter status \"selesai\" pada permintaan masuk",
+  "expected": "Semua baris berstatus selesai",
+  "actual": "1 baris",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-01",
+  "kls": "Keamanan",
+  "input": "Pemilik mencoba membatalkan pengajuan",
+  "expected": "403",
+  "actual": "HTTP 403",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-02",
+  "kls": "Valid",
+  "input": "Peminjam membatalkan pengajuan menunggu",
+  "expected": "200, status dibatalkan",
+  "actual": "dibatalkan",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-03",
+  "kls": "Aturan bisnis",
+  "input": "Membatalkan pengajuan yang sudah dibatalkan",
+  "expected": "409",
+  "actual": "HTTP 409",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-04",
+  "kls": "Aturan bisnis",
+  "input": "Membatalkan pengajuan yang sudah disetujui",
+  "expected": "409",
+  "actual": "HTTP 409",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-05",
+  "kls": "Aturan bisnis",
+  "input": "Kirim chat pada pengajuan dibatalkan",
+  "expected": "409 (chat ditutup)",
+  "actual": "HTTP 409",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-06",
+  "kls": "Keamanan",
+  "input": "Orang luar (Sari) membaca chat",
+  "expected": "404",
+  "actual": "HTTP 404",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-07",
+  "kls": "Keamanan",
+  "input": "Admin membaca chat orang lain",
+  "expected": "404",
+  "actual": "HTTP 404",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-08",
+  "kls": "Invalid",
+  "input": "Chat tanpa login",
+  "expected": "401",
+  "actual": "HTTP 401",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-09",
+  "kls": "Invalid",
+  "input": "Pesan kosong / spasi saja",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-10",
+  "kls": "BVA atas",
+  "input": "Pesan 1000 karakter",
+  "expected": "201",
+  "actual": "HTTP 201",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-11",
+  "kls": "BVA atas",
+  "input": "Pesan 1001 karakter",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-12",
+  "kls": "Valid",
+  "input": "Pemilik membalas, peminjam membaca",
+  "expected": "Pesan tampil dengan penanda dari_saya yang benar",
+  "actual": "terakhir: \"Siap kak\", dari_saya=false",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-13",
+  "kls": "Valid",
+  "input": "Ambil hanya pesan baru (after=ID)",
+  "expected": "Hanya pesan setelah ID",
+  "actual": "1 dari 2",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-14",
+  "kls": "Aturan bisnis",
+  "input": "Bayar sebelum disetujui (pengajuan menunggu)",
+  "expected": "409",
+  "actual": "HTTP 409",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-15",
+  "kls": "Keamanan",
+  "input": "Pemilik mencoba membayar",
+  "expected": "403",
+  "actual": "HTTP 403",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-16",
+  "kls": "Invalid",
+  "input": "Metode pembayaran tidak dikenal (\"bitcoin\")",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-17",
+  "kls": "Valid",
+  "input": "Bayar dengan QRIS setelah disetujui",
+  "expected": "201, jumlah = total biaya, kode PK-xxxx",
+  "actual": "HTTP 201, PK-4E052A53, jumlah 100000",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-18",
+  "kls": "Aturan bisnis",
+  "input": "Bayar dua kali",
+  "expected": "409",
+  "actual": "HTTP 409",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-19",
+  "kls": "Aturan bisnis",
+  "input": "Ulasan sebelum status selesai",
+  "expected": "409",
+  "actual": "HTTP 409",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-20",
+  "kls": "Keamanan",
+  "input": "Pemilik memberi ulasan",
+  "expected": "403",
+  "actual": "HTTP 403",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-21",
+  "kls": "BVA bawah",
+  "input": "Rating 0",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-22",
+  "kls": "BVA atas",
+  "input": "Rating 6",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-23",
+  "kls": "Invalid",
+  "input": "Rating \"lima\"",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-24",
+  "kls": "Invalid",
+  "input": "Rating 3.5",
+  "expected": "422",
+  "actual": "HTTP 422",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-25",
+  "kls": "BVA bawah",
+  "input": "Rating 1",
+  "expected": "201",
+  "actual": "HTTP 201",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-26",
+  "kls": "BVA atas",
+  "input": "Rating 5 + komentar",
+  "expected": "201, sudah_diulas = true",
+  "actual": "HTTP 201",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-27",
+  "kls": "Aturan bisnis",
+  "input": "Ulasan kedua untuk peminjaman yang sama",
+  "expected": "409",
+  "actual": "HTTP 409",
+  "status": "PASS"
+ },
+ {
+  "grp": "S4",
+  "id": "BB-S4-28",
+  "kls": "Valid",
+  "input": "Rata-rata rating muncul di detail barang",
+  "expected": "rating_avg = rata-rata ulasan, rating_count = jumlah",
+  "actual": "rata-rata 3 dari 2 ulasan",
+  "status": "PASS"
+ },
+ {
+  "grp": "AD",
+  "id": "BB-AD-01",
+  "kls": "Keamanan",
+  "input": "Pengguna biasa membuka admin/stats",
+  "expected": "403",
+  "actual": "HTTP 403",
+  "status": "PASS"
+ },
+ {
+  "grp": "AD",
+  "id": "BB-AD-02",
+  "kls": "Keamanan",
+  "input": "Tanpa login membuka admin/users",
+  "expected": "401",
+  "actual": "HTTP 401",
+  "status": "PASS"
+ },
+ {
+  "grp": "AD",
+  "id": "BB-AD-03",
+  "kls": "Valid",
+  "input": "Admin membuka statistik",
+  "expected": "200, ada jumlah status dibatalkan",
+  "actual": "HTTP 200, {\"menunggu\":4,\"disetujui\":1,\"ditolak\":1,\"dipinjam\":1,\"selesai\":3,\"dibatalkan\":1}",
+  "status": "PASS"
+ },
+ {
+  "grp": "AD",
+  "id": "BB-AD-04",
+  "kls": "Keamanan",
+  "input": "Daftar pengguna admin tidak memuat password",
+  "expected": "Tidak ada field password",
+  "actual": "10 pengguna, tanpa password",
+  "status": "PASS"
+ },
+ {
+  "grp": "AD",
+  "id": "BB-AD-05",
+  "kls": "Valid",
+  "input": "Admin membuka semua peminjaman dan barang",
+  "expected": "200",
+  "actual": "peminjaman 11, barang 11",
+  "status": "PASS"
+ },
+ {
+  "grp": "AD",
+  "id": "BB-AD-06",
+  "kls": "Invalid",
+  "input": "Rute tidak ada",
+  "expected": "404",
+  "actual": "HTTP 404",
+  "status": "PASS"
+ },
+ {
+  "grp": "AD",
+  "id": "BB-AD-07",
+  "kls": "Invalid",
+  "input": "Metode salah (DELETE ke /items)",
+  "expected": "405",
+  "actual": "HTTP 405",
+  "status": "PASS"
+ }
+]

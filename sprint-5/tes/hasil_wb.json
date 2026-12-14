@@ -1,0 +1,353 @@
+[
+    {
+        "id": "WB-01",
+        "fn": "parse_date",
+        "branch": "format benar -> objek",
+        "input": "'2026-12-05'",
+        "expected": "DateTimeImmutable",
+        "actual": "objek tanggal",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-02",
+        "fn": "parse_date",
+        "branch": "tanggal tidak ada di kalender -> null",
+        "input": "'2026-02-30'",
+        "expected": "null",
+        "actual": "null",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-03",
+        "fn": "parse_date",
+        "branch": "tahun kabisat valid",
+        "input": "'2028-02-29'",
+        "expected": "objek",
+        "actual": "objek tanggal",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-04",
+        "fn": "parse_date",
+        "branch": "bukan kabisat -> null",
+        "input": "'2027-02-29'",
+        "expected": "null",
+        "actual": "null",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-05",
+        "fn": "parse_date",
+        "branch": "format salah -> null",
+        "input": "'2026-2-3', 'besok', ''",
+        "expected": "null semua",
+        "actual": "null, null, null",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-06",
+        "fn": "loan_days",
+        "branch": "tanggal sama = 1 hari",
+        "input": "5 Des - 5 Des",
+        "expected": "1",
+        "actual": "1",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-07",
+        "fn": "loan_days",
+        "branch": "lintas bulan dan tahun",
+        "input": "30 Des 2026 - 2 Jan 2027",
+        "expected": "4",
+        "actual": "4",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-08",
+        "fn": "loan_days",
+        "branch": "lintas 29 Februari (kabisat)",
+        "input": "28 Feb 2028 - 1 Mar 2028",
+        "expected": "3",
+        "actual": "3",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-09",
+        "fn": "validate_loan_dates",
+        "branch": "cabang: mulai tidak valid",
+        "input": "mulai='abc'",
+        "expected": "error tanggal_mulai",
+        "actual": "[\"tanggal_mulai\"]",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-10",
+        "fn": "validate_loan_dates",
+        "branch": "cabang: mulai < hari ini",
+        "input": "mulai=13 Des (hari ini 14 Des)",
+        "expected": "error tanggal_mulai",
+        "actual": "[\"tanggal_mulai\"]",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-11",
+        "fn": "validate_loan_dates",
+        "branch": "batas: mulai = hari ini",
+        "input": "mulai=14 Des",
+        "expected": "tanpa error",
+        "actual": "errors=[], days=1",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-12",
+        "fn": "validate_loan_dates",
+        "branch": "cabang: selesai tidak valid",
+        "input": "selesai='xyz'",
+        "expected": "error tanggal_selesai",
+        "actual": "[\"tanggal_selesai\"]",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-13",
+        "fn": "validate_loan_dates",
+        "branch": "cabang: selesai < mulai",
+        "input": "15 Des - 14 Des",
+        "expected": "error tanggal_selesai",
+        "actual": "[\"tanggal_selesai\"]",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-14",
+        "fn": "validate_loan_dates",
+        "branch": "batas: tepat 30 hari",
+        "input": "15 Des - 13 Jan (30 hari)",
+        "expected": "tanpa error, days=30",
+        "actual": "days=30",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-15",
+        "fn": "validate_loan_dates",
+        "branch": "cabang: 31 hari > MAX_LOAN_DAYS",
+        "input": "15 Des - 14 Jan (31 hari)",
+        "expected": "error tanggal_selesai",
+        "actual": "{\"tanggal_selesai\":\"Maksimal 30 hari per peminjaman\"}",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-16",
+        "fn": "validate_loan_dates",
+        "branch": "dua field salah sekaligus",
+        "input": "mulai='', selesai=''",
+        "expected": "dua error",
+        "actual": "[\"tanggal_mulai\",\"tanggal_selesai\"]",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-17",
+        "fn": "field_str",
+        "branch": "string di-trim",
+        "input": "['a'=>'  hai  ']",
+        "expected": "'hai'",
+        "actual": "'hai'",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-18",
+        "fn": "field_str",
+        "branch": "bukan string -> kosong",
+        "input": "['a'=>123], ['a'=>[]], tanpa kunci",
+        "expected": "'' semua",
+        "actual": "'', '', ''",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-19",
+        "fn": "LOAN_TRANSITIONS",
+        "branch": "tabel alur status lengkap",
+        "input": "5 aksi",
+        "expected": "setujui, tolak, serahkan, kembalikan, batalkan",
+        "actual": "[\"setujui\",\"tolak\",\"serahkan\",\"kembalikan\",\"batalkan\"]",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-20",
+        "fn": "LOAN_TRANSITIONS",
+        "branch": "rantai normal menunggu -> selesai",
+        "input": "setujui -> serahkan -> kembalikan",
+        "expected": "tiap \"to\" = \"from\" aksi berikutnya",
+        "actual": "menunggu>disetujui>dipinjam>selesai",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-21",
+        "fn": "LOAN_TRANSITIONS",
+        "branch": "hanya \"batalkan\" oleh peminjam",
+        "input": "kolom actor",
+        "expected": "batalkan=borrower, lainnya=owner",
+        "actual": "1 borrower, 4 owner",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-22",
+        "fn": "LOAN_STATUSES",
+        "branch": "semua tujuan transisi terdaftar sebagai status sah",
+        "input": "semua \"to\" dan \"from\"",
+        "expected": "ada di LOAN_STATUSES",
+        "actual": "6 status",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-23",
+        "fn": "PAYMENT_METHODS",
+        "branch": "metode pembayaran terdaftar",
+        "input": "qris, va_bca, tunai",
+        "expected": "ada, \"bitcoin\" tidak ada",
+        "actual": "8 metode",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-24",
+        "fn": "shape_loan",
+        "branch": "status aktif + peminjam melihat",
+        "input": "viewer=20 (peminjam), status disetujui",
+        "expected": "kontak_pemilik ada, kontak_peminjam tidak",
+        "actual": "{\"kontak_pemilik\":\"0811\"}",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-25",
+        "fn": "shape_loan",
+        "branch": "status aktif + pemilik melihat",
+        "input": "viewer=10 (pemilik), status dipinjam",
+        "expected": "kontak_peminjam ada, kontak_pemilik tidak",
+        "actual": "{\"kontak_peminjam\":\"0822\"}",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-26",
+        "fn": "shape_loan",
+        "branch": "orang ketiga",
+        "input": "viewer=99",
+        "expected": "tidak ada kontak",
+        "actual": "tanpa kontak",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-27",
+        "fn": "shape_loan",
+        "branch": "tanpa viewer (admin)",
+        "input": "viewer=null",
+        "expected": "tidak ada kontak",
+        "actual": "tanpa kontak",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-28",
+        "fn": "shape_loan",
+        "branch": "status tidak aktif (menunggu)",
+        "input": "viewer=20, status menunggu",
+        "expected": "kontak disembunyikan",
+        "actual": "tanpa kontak",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-29",
+        "fn": "shape_loan",
+        "branch": "status tidak aktif (ditolak)",
+        "input": "viewer=20, status ditolak",
+        "expected": "kontak disembunyikan",
+        "actual": "tanpa kontak",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-30",
+        "fn": "shape_loan",
+        "branch": "status tidak aktif (selesai)",
+        "input": "viewer=20, status selesai",
+        "expected": "kontak disembunyikan",
+        "actual": "tanpa kontak",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-31",
+        "fn": "shape_loan",
+        "branch": "status tidak aktif (dibatalkan)",
+        "input": "viewer=20, status dibatalkan",
+        "expected": "kontak disembunyikan",
+        "actual": "tanpa kontak",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-32",
+        "fn": "shape_loan",
+        "branch": "penanda ulasan dan pembayaran",
+        "input": "ulasan_count=1, bayar_count=2",
+        "expected": "sudah_diulas=true, sudah_bayar=true",
+        "actual": "[true,true]",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-33",
+        "fn": "shape_loan",
+        "branch": "tipe data angka",
+        "input": "id, total_biaya dari string",
+        "expected": "int",
+        "actual": "int",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-34",
+        "fn": "shape_item",
+        "branch": "tanpa ulasan",
+        "input": "rating_avg tidak ada",
+        "expected": "rating_avg=null, rating_count=0",
+        "actual": "[null,0]",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-35",
+        "fn": "shape_item",
+        "branch": "rating dibulatkan 1 desimal",
+        "input": "rating_avg='4.3333'",
+        "expected": "4.3",
+        "actual": "4.3",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-36",
+        "fn": "shape_item",
+        "branch": "category_id null dipertahankan",
+        "input": "category_id=null",
+        "expected": "null",
+        "actual": "null",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-37",
+        "fn": "shape_message",
+        "branch": "pesan dari saya",
+        "input": "viewer=20",
+        "expected": "dari_saya=true",
+        "actual": "true",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-38",
+        "fn": "shape_message",
+        "branch": "pesan dari lawan bicara",
+        "input": "viewer=10",
+        "expected": "dari_saya=false",
+        "actual": "false",
+        "status": "PASS"
+    },
+    {
+        "id": "WB-39",
+        "fn": "shape_message",
+        "branch": "isi pesan tidak diubah (HTML aman karena textContent di frontend)",
+        "input": "'<b>hi<\/b>'",
+        "expected": "teks apa adanya",
+        "actual": "teks utuh",
+        "status": "PASS"
+    }
+]

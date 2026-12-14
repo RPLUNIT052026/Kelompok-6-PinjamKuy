@@ -65,6 +65,31 @@ Membelinya terasa boros, sementara banyak barang menganggur di rumah orang lain.
 
 <div align="center">
 
+## 🖼️ Tampilan Website
+
+Tangkapan layar dari website yang sudah berjalan (folder [`sprint-4/tampilan web`](./sprint-4/tampilan%20web)).
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%"><img src="./sprint-4/tampilan%20web/Katalog%20dengan%20Rating.png" alt="Katalog dengan rating"/><br/><sub><b>Katalog dengan rating</b></sub></td>
+    <td align="center" width="50%"><img src="./sprint-4/tampilan%20web/Riwayat%20Sprint%204.png" alt="Riwayat peminjaman"/><br/><sub><b>Riwayat peminjaman</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="./sprint-4/tampilan%20web/Chat%20Peminjaman.png" alt="Chat peminjaman"/><br/><sub><b>Chat peminjam dan pemilik</b></sub></td>
+    <td align="center" width="50%"><img src="./sprint-4/tampilan%20web/Pembayaran.png" alt="Pembayaran simulasi"/><br/><sub><b>Pembayaran simulasi</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="./sprint-4/tampilan%20web/Beri%20Ulasan.png" alt="Beri ulasan"/><br/><sub><b>Beri ulasan</b></sub></td>
+    <td align="center" width="50%"><img src="./sprint-4/tampilan%20web/Detail%20Barang%20dengan%20Ulasan.png" alt="Detail barang dengan ulasan"/><br/><sub><b>Detail barang dan ulasan</b></sub></td>
+  </tr>
+</table>
+
+</div>
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
+<div align="center">
+
 ## 👥 Tim Kami
 
 <table align="center">
@@ -129,8 +154,9 @@ Membelinya terasa boros, sementara banyak barang menganggur di rumah orang lain.
 
 1. Nyalakan **Apache** dan **MySQL** di XAMPP.
 2. Taruh folder `sprint-4` di `C:\xampp\htdocs\pinjamkuy\`.
-3. Buka `http://localhost/phpmyadmin` → **Import** → pilih `sprint-4/Database/schema.sql`. (Kalau sudah pakai Sprint 3, import `migrasi_sprint4.sql` saja.)
-4. Isi data contoh:
+3. Buka `http://localhost/phpmyadmin` → **Import** → pilih `sprint-4/Database/schema.sql`.
+   Kalau sudah memakai Sprint 3, import `sprint-4/Database/migrasi_sprint4.sql` saja.
+4. Isi data contoh dengan menjalankan perintah ini di terminal:
    ```
    C:\xampp\php\php.exe C:\xampp\htdocs\pinjamkuy\sprint-4\Backend\seed.php
    ```

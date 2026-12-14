@@ -1,0 +1,14 @@
+<svg width="1000" height="130" viewBox="0 0 1000 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Teknologi: HTML, CSS, JavaScript, PHP, MySQL, Git">
+<rect width="1000" height="130" rx="20" fill="#0b1020"/><g><rect x="20" y="30" width="140" height="70" rx="14" fill="#e34f26"/>
+<text x="90" y="72" text-anchor="middle" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">HTML5</text>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="3s" begin="0.0s" repeatCount="indefinite"/></g><g><rect x="184" y="30" width="140" height="70" rx="14" fill="#1572b6"/>
+<text x="254" y="72" text-anchor="middle" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">CSS3</text>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="3s" begin="0.35s" repeatCount="indefinite"/></g><g><rect x="348" y="30" width="140" height="70" rx="14" fill="#d4a017"/>
+<text x="418" y="72" text-anchor="middle" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">JavaScript</text>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="3s" begin="0.7s" repeatCount="indefinite"/></g><g><rect x="512" y="30" width="140" height="70" rx="14" fill="#777bb4"/>
+<text x="582" y="72" text-anchor="middle" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">PHP</text>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="3s" begin="1.0499999999999998s" repeatCount="indefinite"/></g><g><rect x="676" y="30" width="140" height="70" rx="14" fill="#00758f"/>
+<text x="746" y="72" text-anchor="middle" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">MySQL</text>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="3s" begin="1.4s" repeatCount="indefinite"/></g><g><rect x="840" y="30" width="140" height="70" rx="14" fill="#444c56"/>
+<text x="910" y="72" text-anchor="middle" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">Git &amp; GitHub</text>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="3s" begin="1.75s" repeatCount="indefinite"/></g></svg>

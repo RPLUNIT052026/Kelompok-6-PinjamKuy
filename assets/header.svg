@@ -1,0 +1,16 @@
+<svg width="1000" height="320" viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PinjamKuy - Platform Peminjaman Barang Online">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#172554"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#93c5fd" opacity="0.16"/></pattern>
+</defs>
+<clipPath id="rc"><rect width="1000" height="320" rx="22"/></clipPath>
+<g clip-path="url(#rc)">
+<rect width="1000" height="320" fill="url(#bg)"/><rect width="1000" height="320" fill="url(#dots)"/>
+<circle cx="880" cy="60" r="150" fill="#2563eb" opacity="0.18"/><circle cx="110" cy="300" r="120" fill="#16a34a" opacity="0.14"/>
+<text x="500" y="128" text-anchor="middle" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="92" font-weight="800" fill="#ffffff" letter-spacing="1">Pinjam<tspan fill="#f97316">Kuy</tspan></text>
+<text x="500" y="172" text-anchor="middle" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="26" font-weight="600" fill="#93c5fd">Pinjam apa aja, jadi gampang!</text>
+<text x="500" y="206" text-anchor="middle" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" fill="#94a3b8">Platform Peminjaman Barang Online  ·  Kelompok 6  ·  Rekayasa Perangkat Lunak</text>
+<rect x="0" y="268" width="1000" height="6" fill="#1e293b"/>
+<rect x="0" y="268" width="1000" height="2" fill="#334155"/>
+<g><animateTransform attributeName="transform" type="translate" from="-80 0" to="1080 0" dur="11s" begin="0s" repeatCount="indefinite"/><rect x="0" y="232" width="34" height="34" rx="4" fill="#f97316"/><rect x="13.94" y="232" width="6.12" height="34" fill="#ffffff" opacity="0.35"/><rect x="0" y="242.2" width="34" height="3" fill="#000" opacity="0.18"/></g><g><animateTransform attributeName="transform" type="translate" from="-80 0" to="1080 0" dur="11s" begin="-3.7s" repeatCount="indefinite"/><rect x="0" y="232" width="34" height="34" rx="4" fill="#2563eb"/><rect x="13.94" y="232" width="6.12" height="34" fill="#ffffff" opacity="0.35"/><rect x="0" y="242.2" width="34" height="3" fill="#000" opacity="0.18"/></g><g><animateTransform attributeName="transform" type="translate" from="-80 0" to="1080 0" dur="11s" begin="-7.4s" repeatCount="indefinite"/><rect x="0" y="232" width="34" height="34" rx="4" fill="#16a34a"/><rect x="13.94" y="232" width="6.12" height="34" fill="#ffffff" opacity="0.35"/><rect x="0" y="242.2" width="34" height="3" fill="#000" opacity="0.18"/></g>
+</g></svg>

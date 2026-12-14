@@ -1,35 +1,45 @@
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=240&section=header&text=PinjamKuy&fontSize=80&fontColor=ffffff&animation=twinkling&fontAlignY=38&desc=Platform%20Peminjaman%20Barang%20Online&descSize=22&descAlignY=60" alt="PinjamKuy banner" />
-</p>
+<div align="center">
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=1000&color=2563EB&center=true&vCenter=true&width=700&lines=Pinjam+apa+aja%2C+jadi+gampang!+%F0%9F%9A%80;Punya+barang+nganggur%3F+Pinjamkan!+%F0%9F%93%A6;Butuh+barang+sekali+pakai%3F+Pinjam+aja!+%F0%9F%9B%92;Dibuat+oleh+Kelompok+6+-+RPL+%F0%9F%92%BB" alt="Typing animation" />
-</p>
+<img src="./assets/header.svg" width="100%" alt="PinjamKuy - Platform Peminjaman Barang Online"/>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Status-Sprint%201-2563eb?style=for-the-badge&logo=github" />
-  <img src="https://img.shields.io/badge/Mata%20Kuliah-RPL-16a34a?style=for-the-badge&logo=bookstack&logoColor=white" />
-  <img src="https://img.shields.io/badge/Kelompok-6-f97316?style=for-the-badge&logo=teamspeak&logoColor=white" />
-  <img src="https://img.shields.io/badge/Universitas-Samudra-dc2626?style=for-the-badge&logo=googleclassroom&logoColor=white" />
-</p>
+<br/>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=WibiHidayat-PinjamKuy&label=Pengunjung&color=2563eb&style=flat-square" alt="Pengunjung" />
-</p>
+<img src="https://img.shields.io/badge/Status-Sprint%204-2563eb?style=for-the-badge&logo=github" alt="Status Sprint 4"/>
+<img src="https://img.shields.io/badge/Mata%20Kuliah-RPL-16a34a?style=for-the-badge&logo=bookstack&logoColor=white" alt="Mata Kuliah RPL"/>
+<img src="https://img.shields.io/badge/Kelompok-6-f97316?style=for-the-badge&logo=teamspeak&logoColor=white" alt="Kelompok 6"/>
+<img src="https://img.shields.io/badge/Universitas-Samudra-dc2626?style=for-the-badge&logo=googleclassroom&logoColor=white" alt="Universitas Samudra"/>
 
----
+</div>
 
-<h2 align="center">📖 Tentang PinjamKuy</h2>
+<img src="./assets/divider.svg" width="100%" alt=""/>
 
-<p align="center">
-  Banyak orang butuh barang hanya untuk sekali pakai, seperti <b>kamera, tenda, proyektor, atau buku kuliah</b>.<br/>
-  Membelinya terasa boros, sementara banyak barang menganggur di rumah orang lain.<br/><br/>
-  <b>PinjamKuy</b> mempertemukan keduanya. Alurnya mirip marketplace, tetapi barangnya <b>dipinjam, bukan dibeli</b>. 🤝
-</p>
+<div align="center">
 
----
+## 📖 Tentang PinjamKuy
 
-<h2 align="center">✨ Fitur Utama</h2>
+Banyak orang butuh barang hanya untuk sekali pakai, seperti **kamera, tenda, proyektor, atau buku kuliah**.<br/>
+Membelinya terasa boros, sementara banyak barang menganggur di rumah orang lain.<br/><br/>
+**PinjamKuy** mempertemukan keduanya. Alurnya mirip marketplace, tetapi barangnya **dipinjam, bukan dibeli**. 🤝
+
+</div>
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
+<div align="center">
+
+## 🔄 Alur Peminjaman
+
+<img src="./assets/alur.svg" width="100%" alt="Alur peminjaman: cari barang, ajukan, disetujui, dipakai, kembali"/>
+
+<sub>Status di sistem: <code>menunggu</code> → <code>disetujui</code> → <code>dipinjam</code> → <code>selesai</code> (atau <code>ditolak</code> / <code>dibatalkan</code>)</sub>
+
+</div>
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
+<div align="center">
+
+## ✨ Fitur Utama
 
 <table align="center">
   <tr>
@@ -39,97 +49,105 @@
   </tr>
   <tr>
     <td align="center" width="180">📝<br/><b>Pengajuan Pinjam</b><br/><sub>Pilih tanggal, tunggu persetujuan</sub></td>
-    <td align="center" width="180">💬<br/><b>Chat</b><br/><sub>Ngobrol dengan pemilik</sub></td>
-    <td align="center" width="180">⭐<br/><b>Ulasan</b><br/><sub>Rating dan komentar</sub></td>
+    <td align="center" width="180">✅<br/><b>Persetujuan Pemilik</b><br/><sub>Setujui atau tolak permintaan</sub></td>
+    <td align="center" width="180">🛡️<br/><b>Panel Admin</b><br/><sub>Pantau pengguna dan peminjaman</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="180">💬<br/><b>Chat</b><br/><sub>Ngobrol peminjam dan pemilik</sub></td>
+    <td align="center" width="180">⭐<br/><b>Ulasan dan Rating</b><br/><sub>Nilai barang setelah dikembalikan</sub></td>
+    <td align="center" width="180">💳<br/><b>Pembayaran Simulasi</b><br/><sub>QRIS, e-wallet, transfer bank</sub></td>
   </tr>
 </table>
 
----
+</div>
 
-<h2 align="center">🔄 Alur Peminjaman</h2>
+<img src="./assets/divider.svg" width="100%" alt=""/>
 
-```mermaid
-flowchart LR
-    A([🔍 Cari Barang]) --> B[📝 Ajukan Pinjam]
-    B --> C{Pemilik Setuju?}
-    C -- Ya --> D[📦 Barang Dipakai]
-    C -- Tidak --> A
-    D --> E[↩️ Kembalikan]
-    E --> F([⭐ Beri Ulasan])
-```
+<div align="center">
 
----
-
-<h2 align="center">👥 Tim Kami</h2>
+## 👥 Tim Kami
 
 <table align="center">
   <tr>
     <td align="center" width="300">
       <img src="avatar/avatar-imam.svg" width="180" alt="Avatar Imam" />
-      <h2>Asrianda Imam</h2>
+      <h3>Asrianda Imam</h3>
       <img src="https://img.shields.io/badge/NIM-240504127-2563eb?style=for-the-badge" alt="NIM" /><br/><br/>
       <a href="https://github.com/USERNAME_IMAM"><img src="https://img.shields.io/badge/GitHub-Profil-181717?style=for-the-badge&logo=github" alt="GitHub Imam" /></a>
     </td>
     <td align="center" width="300">
       <img src="avatar/avatar-isfa.svg" width="180" alt="Avatar Isfa" />
-      <h2>Muhammad Isfa</h2>
+      <h3>Muhammad Isfa</h3>
       <img src="https://img.shields.io/badge/NIM-240504130-16a34a?style=for-the-badge" alt="NIM" /><br/><br/>
       <a href="https://github.com/USERNAME_ISFA"><img src="https://img.shields.io/badge/GitHub-Profil-181717?style=for-the-badge&logo=github" alt="GitHub Isfa" /></a>
     </td>
     <td align="center" width="300">
       <img src="avatar/avatar-wibi.svg" width="180" alt="Avatar Wibi" />
-      <h2>Wibi Hidayat</h2>
+      <h3>Wibi Hidayat</h3>
       <img src="https://img.shields.io/badge/NIM-240504146-f97316?style=for-the-badge" alt="NIM" /><br/><br/>
       <a href="https://github.com/WibiHidayat"><img src="https://img.shields.io/badge/GitHub-Profil-181717?style=for-the-badge&logo=github" alt="GitHub Wibi" /></a>
     </td>
   </tr>
 </table>
 
-<p align="center">
-  <sub>Program Studi Informatika · Fakultas Sains dan Teknologi · Universitas Samudra</sub>
-</p>
+<sub>Program Studi Informatika · Fakultas Sains dan Teknologi · Universitas Samudra</sub>
 
----
+</div>
 
-<h2 align="center">🎨 Wireframe Desktop</h2>
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
+<div align="center">
+
+## 🛠️ Teknologi
+
+<img src="./assets/tech.svg" width="100%" alt="Teknologi: HTML, CSS, JavaScript, PHP, MySQL, Git"/>
+
+</div>
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
+<div align="center">
+
+## 🗺️ Roadmap
+
+| Sprint | Target |
+|:------:|:-------|
+| **Sprint 1** | Perancangan: backlog, arsitektur, ERD, wireframe, flowchart |
+| **Sprint 2** | Registrasi, login, tambah barang, katalog |
+| **Sprint 3** | Pengajuan dan persetujuan peminjaman → [`sprint-3/`](./sprint-3) |
+| **Sprint 4** | Chat, ulasan, batalkan pengajuan, pembayaran simulasi → [`sprint-4/`](./sprint-4) |
+
+</div>
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
+<div align="center">
+
+## ▶️ Cara Menjalankan (Sprint 4)
+
+</div>
+
+1. Nyalakan **Apache** dan **MySQL** di XAMPP.
+2. Taruh folder `sprint-4` di `C:\xampp\htdocs\pinjamkuy\`.
+3. Buka `http://localhost/phpmyadmin` → **Import** → pilih `sprint-4/Database/schema.sql`. (Kalau sudah pakai Sprint 3, import `migrasi_sprint4.sql` saja.)
+4. Isi data contoh:
+   ```
+   C:\xampp\php\php.exe C:\xampp\htdocs\pinjamkuy\sprint-4\Backend\seed.php
+   ```
+5. Buka `http://localhost/pinjamkuy/sprint-4/frontend/public/`
+
+**Website online:** lihat file [`Link Acces`](./Link%20Acces)
+
+**Akun demo:** `budi@pinjamkuy.id` (pemilik) · `dani@pinjamkuy.id` (peminjam) · password `user12345`
 
 <details>
-<summary><b>🖼️ Klik untuk melihat wireframe</b></summary>
+<summary><b>🖼️ Wireframe Desktop</b></summary>
 <br/>
 <p align="center">
   <img src="sprint-1/wireframe-desktop.svg" alt="Wireframe Desktop PinjamKuy" width="85%" />
 </p>
 </details>
 
----
+<br/>
 
-<h2 align="center">🛠️ Teknologi</h2>
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,js,bootstrap,php,mysql,git,github,vscode&perline=9" alt="Teknologi" />
-</p>
-
----
-
-<h2 align="center">🗺️ Roadmap</h2>
-
-| Sprint | Target |
-|--------|--------|
-| **Sprint 1** | Perancangan: backlog, arsitektur, ERD, wireframe, flowchart |
-| **Sprint 2** | Registrasi, login, tambah barang, katalog |
-| **Sprint 3** | Pengajuan dan persetujuan peminjaman |
-| **Sprint 4** | Chat, ulasan, dan finalisasi |
-
----
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&duration=4000&pause=800&color=16A34A&center=true&vCenter=true&width=500&lines=Terima+kasih+sudah+berkunjung!+%F0%9F%99%8F;Salam+hangat%2C+Kelompok+6+%F0%9F%92%99" alt="Footer typing" />
-</p>
-
-<p align="center">
-  <b>PinjamKuy © 2026</b>
-</p>
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=120&section=footer&animation=twinkling" alt="footer" />
-</p>
+<img src="./assets/footer.svg" width="100%" alt="Terima kasih sudah mampir"/>

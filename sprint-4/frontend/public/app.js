@@ -320,12 +320,12 @@
     const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Kategori' });
 
     function drawChips() {
-      const mk = (id, label) => h('button', {
-        class: 'chip', type: 'button', 'aria-pressed': String(catId === String(id)),
+      const mk = (id, label, cat) => h('button', {
+        class: 'chip', type: 'button', 'data-cat': cat || '', 'aria-pressed': String(catId === String(id)),
         onclick: () => { catId = String(id); drawChips(); safeLoad(); },
       }, label);
       chips.replaceChildren(mk('', 'Semua'),
-        ...state.categories.map((c) => mk(c.id, `${CAT_ICON[c.nama_kategori] || '📦'} ${c.nama_kategori}`)));
+        ...state.categories.map((c) => mk(c.id, `${CAT_ICON[c.nama_kategori] || '📦'} ${c.nama_kategori}`, String(c.nama_kategori).toLowerCase())));
     }
 
     async function load() {

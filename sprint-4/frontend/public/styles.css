@@ -541,3 +541,117 @@ h1, h2 { letter-spacing: -.025em; }
 #toast .t, .toast { animation: pageIn .35s cubic-bezier(.2,.7,.2,1) both; }
 
 @media (max-width: 720px) { .aurora i { filter: blur(70px); opacity: .4; } .skel-row { grid-template-columns: 1fr; } .skel-row .skel:nth-child(n+2) { display: none; } }
+
+/* ================= Putaran 4: semuanya berwarna ================= */
+:root { --pink: #ff5c9d; --orange: #ff9f43; --yellow: #ffd23f; --mint: #00c9a7; --blue: #4d8dff; --violet: #8b5cf6; }
+.card, .chip, .marquee span, .badge { --c1: #8b5cf6; --c2: #c4b5fd; }
+[data-cat="fotografi"] { --c1: #ff5c9d; --c2: #ffb3d1; }
+[data-cat="outdoor"]   { --c1: #00c9a7; --c2: #7ef0d7; }
+[data-cat="elektronik"]{ --c1: #4d6bff; --c2: #a3b4ff; }
+[data-cat="peralatan"] { --c1: #ff9f43; --c2: #ffd08a; }
+[data-cat="olahraga"]  { --c1: #2da8ff; --c2: #9bdcff; }
+[data-cat="buku"]      { --c1: #a855f7; --c2: #dcb8ff; }
+
+/* latar lebih pekat dan beragam */
+.aurora i { opacity: .75; }
+.aurora i:nth-child(1) { background: #c6bbff; }
+.aurora i:nth-child(2) { background: #a6f3de; }
+.aurora i:nth-child(3) { background: #ffc4de; }
+.aurora::after { content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%; right: 8%; top: -120px; background: #ffe6a3; filter: blur(90px); opacity: .7; animation: aur2 24s ease-in-out infinite alternate; }
+
+/* navbar */
+.navbar { background: rgba(255,255,255,.82); border-bottom: 0; box-shadow: 0 1px 0 rgba(108,92,231,.08); position: sticky; }
+.navbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #8b5cf6, #ff5c9d, #ff9f43, #ffd23f, #00c9a7, #2da8ff, #8b5cf6); background-size: 200% 100%; animation: hue 7s linear infinite; }
+.logo-mark { background: linear-gradient(135deg, #8b5cf6, #ff5c9d 55%, #ff9f43); background-size: 200% 200%; animation: hue2 6s ease infinite; }
+@keyframes hue2 { 50% { background-position: 100% 100%; } }
+.logo b { background: linear-gradient(90deg, #8b5cf6, #ff5c9d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.logo i { background: linear-gradient(90deg, #00c9a7, #2da8ff); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: normal; }
+#nav a:not(.btn):nth-child(1)::after { background: linear-gradient(90deg, #8b5cf6, #ff5c9d); }
+#nav a:not(.btn):nth-child(2)::after { background: linear-gradient(90deg, #ff9f43, #ffd23f); }
+#nav a:not(.btn):nth-child(3)::after { background: linear-gradient(90deg, #00c9a7, #2da8ff); }
+#nav a:not(.btn):nth-child(4)::after { background: linear-gradient(90deg, #ff5c9d, #ff9f43); }
+
+/* hero: lebih ramai warna */
+.hero { background-color: #4b2fd0; background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px), radial-gradient(700px 420px at 100% 0%, rgba(255,92,157,.85), transparent 60%), radial-gradient(600px 420px at 0% 100%, rgba(0,201,167,.85), transparent 60%), radial-gradient(500px 360px at 55% 110%, rgba(255,159,67,.6), transparent 65%), linear-gradient(135deg, #3b27c4, #6a4df0 55%, #4b2fd0); background-size: 26px 26px, auto, auto, auto, auto; }
+.hero-stats > div:nth-child(1) { background: linear-gradient(135deg, rgba(255,92,157,.55), rgba(255,255,255,.1)); }
+.hero-stats > div:nth-child(2) { background: linear-gradient(135deg, rgba(255,159,67,.55), rgba(255,255,255,.1)); }
+.hero-stats > div:nth-child(3) { background: linear-gradient(135deg, rgba(0,201,167,.6), rgba(255,255,255,.1)); }
+.hero .b1 { background: #ffd23f; } .hero .b2 { background: #ff5c9d; }
+
+/* pita kategori: tiap pil punya warna */
+.marquee span { background: color-mix(in srgb, var(--pc, #8b5cf6) 14%, #fff); color: color-mix(in srgb, var(--pc, #8b5cf6) 75%, #000); border-color: color-mix(in srgb, var(--pc, #8b5cf6) 35%, #fff); }
+.marquee span:nth-child(6n+1) { --pc: #8b5cf6; } .marquee span:nth-child(6n+2) { --pc: #ff5c9d; } .marquee span:nth-child(6n+3) { --pc: #00a98c; }
+.marquee span:nth-child(6n+4) { --pc: #ff9f43; } .marquee span:nth-child(6n+5) { --pc: #2d8cff; } .marquee span:nth-child(6n+6) { --pc: #d946ef; }
+
+/* chip kategori berwarna */
+.chip[data-cat] { border-color: color-mix(in srgb, var(--c1) 40%, #fff); background: color-mix(in srgb, var(--c1) 10%, #fff); color: color-mix(in srgb, var(--c1) 70%, #000); }
+.chip:hover { border-color: var(--c1); background: color-mix(in srgb, var(--c1) 18%, #fff); color: color-mix(in srgb, var(--c1) 70%, #000); }
+.chip[aria-pressed="true"] { background: linear-gradient(110deg, var(--c1), var(--c2)); border-color: transparent; color: #fff; box-shadow: 0 8px 18px color-mix(in srgb, var(--c1) 45%, transparent); }
+.chip[data-cat=""][aria-pressed="true"] { background: linear-gradient(110deg, #8b5cf6, #ff5c9d); }
+
+/* kartu berwarna */
+.card { background: linear-gradient(#fff, color-mix(in srgb, var(--c1) 9%, #fff)) padding-box, linear-gradient(135deg, color-mix(in srgb, var(--c1) 30%, #fff), color-mix(in srgb, var(--c2) 40%, #fff)) border-box; border-width: 2px; }
+.card-img { background: linear-gradient(135deg, color-mix(in srgb, var(--c2) 55%, #fff), color-mix(in srgb, var(--c1) 25%, #fff)); }
+.card h3 { color: #1e1b3a; }
+.card .category { background: color-mix(in srgb, var(--c1) 14%, #fff); padding: 3px 10px; border-radius: 999px; align-self: flex-start; color: color-mix(in srgb, var(--c1) 80%, #000); }
+.card .owner .avatar { background: linear-gradient(135deg, var(--c1), var(--c2)); }
+.card:hover { box-shadow: 0 26px 50px -14px color-mix(in srgb, var(--c1) 60%, transparent); }
+
+/* badge lebih hidup */
+.badge.tersedia, .badge.disetujui { background: linear-gradient(135deg, #b9f5e3, #d8fff3); color: #007a60; }
+.badge.menunggu { background: linear-gradient(135deg, #ffe7b3, #fff3d6); color: #a66300; }
+.badge.dipinjam { background: linear-gradient(135deg, #cdd9ff, #e8edff); color: #2d3fa8; }
+.badge.selesai { background: linear-gradient(135deg, #e0d4ff, #f1eaff); color: #5a2fc0; }
+.badge.ditolak { background: linear-gradient(135deg, #ffcfc9, #ffe8e5); color: #b5301f; }
+
+/* judul berwarna */
+#app h1 { background: linear-gradient(90deg, #5b3fd9, #ff5c9d 60%, #ff9f43); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 { background: none; -webkit-text-fill-color: #fff; color: #fff; }
+.hero h1 span { -webkit-text-fill-color: transparent; }
+.auth form h1 { background: linear-gradient(90deg, #5b3fd9, #ff5c9d); -webkit-background-clip: text; background-clip: text; }
+.section-title h2 { background: linear-gradient(90deg, #1e1b3a, #4b2fd0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.section-title h2::after { background: linear-gradient(90deg, #8b5cf6, #ff5c9d, #ff9f43); height: 5px; width: 60px; }
+
+/* kenapa & cara kerja: kartu pastel berwarna */
+.why-item { border: 2px solid transparent; }
+.why-item:nth-child(1) { background: linear-gradient(#f0fffb, #fff) padding-box, linear-gradient(135deg, #7ef0d7, #d8fff3) border-box; }
+.why-item:nth-child(2) { background: linear-gradient(#f4f1ff, #fff) padding-box, linear-gradient(135deg, #b9a8ff, #ece6ff) border-box; }
+.why-item:nth-child(3) { background: linear-gradient(#fff9e8, #fff) padding-box, linear-gradient(135deg, #ffd23f, #fff0b8) border-box; }
+.why-item:nth-child(4) { background: linear-gradient(#fff0f6, #fff) padding-box, linear-gradient(135deg, #ff9cc4, #ffe1ee) border-box; }
+.why-item:nth-child(1) h3 { color: #008a72; } .why-item:nth-child(2) h3 { color: #5b3fd9; } .why-item:nth-child(3) h3 { color: #b07a00; } .why-item:nth-child(4) h3 { color: #d6336c; }
+.how-step { border: 2px solid transparent; }
+.how-step:nth-child(1) { background: linear-gradient(#f4f1ff, #fff) padding-box, linear-gradient(135deg, #8b5cf6, #d6ccff) border-box; }
+.how-step:nth-child(2) { background: linear-gradient(#f0fffb, #fff) padding-box, linear-gradient(135deg, #00c9a7, #bff5e8) border-box; }
+.how-step:nth-child(3) { background: linear-gradient(#fff8ea, #fff) padding-box, linear-gradient(135deg, #ff9f43, #ffe0b3) border-box; }
+.how-step .no { box-shadow: 0 8px 16px rgba(0,0,0,.12); }
+
+/* CTA warna-warni */
+.cta { background: radial-gradient(500px 260px at 100% 0%, rgba(255,92,157,.8), transparent 65%), radial-gradient(500px 260px at 0% 100%, rgba(0,201,167,.7), transparent 65%), linear-gradient(120deg, #3b27c4, #6a4df0); }
+.cta::after { background: radial-gradient(circle, rgba(255,210,63,.7), transparent 70%); }
+
+/* footer */
+.footer { background: linear-gradient(180deg, #1e1b3a, #241d4d); }
+.footer::before { height: 5px; }
+.footer a:hover { color: #7ef0d7; }
+.footer h4 { background: linear-gradient(90deg, #b8a8ff, #ff9cc4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* tombol */
+.btn-success { background: linear-gradient(135deg, #00c9a7, #00a98c); box-shadow: 0 6px 14px rgba(0,201,167,.35); }
+.btn-danger:hover { background: #ffe0e0; }
+.btn-dark { background: linear-gradient(135deg, #2a2457, #4b2fd0); }
+.btn-light:hover { border-color: #8b5cf6; color: #5b3fd9; }
+
+/* kartu statistik & tabel & panel */
+.stats .stat:nth-child(5n+1) { background: linear-gradient(135deg, #f4f1ff, #fff); border-color: #d9d0ff; }
+.stats .stat:nth-child(5n+2) { background: linear-gradient(135deg, #f0fffb, #fff); border-color: #bff5e8; }
+.stats .stat:nth-child(5n+3) { background: linear-gradient(135deg, #fff8ea, #fff); border-color: #ffe0b3; }
+.stats .stat:nth-child(5n+4) { background: linear-gradient(135deg, #fff0f6, #fff); border-color: #ffd0e2; }
+.stats .stat:nth-child(5n+5) { background: linear-gradient(135deg, #edf6ff, #fff); border-color: #c8e2ff; }
+.table th { background: linear-gradient(90deg, #f1edff, #ffeef6, #fff6e6); color: #4b2fd0; }
+.table tbody tr { transition: background .2s; }
+.table tbody tr:hover { background: #faf7ff; }
+.panel { border-top: 4px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #8b5cf6, #ff5c9d, #ff9f43) border-box; border-left-color: var(--line); border-right-color: var(--line); border-bottom-color: var(--line); }
+.auth-side { background: radial-gradient(400px 300px at 100% 0%, rgba(255,92,157,.7), transparent 65%), radial-gradient(400px 300px at 0% 100%, rgba(0,201,167,.75), transparent 65%), linear-gradient(150deg, #3b27c4, #6a4df0); }
+.chip:focus-visible, .btn:focus-visible { outline-offset: 3px; }
+.table thead { background: linear-gradient(90deg, #f1edff, #ffeef6, #fff6e6); }
+.table th { background: transparent; }

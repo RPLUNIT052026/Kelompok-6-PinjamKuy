@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-hidden="true">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9F6EA"/><stop offset="1" stop-color="#B6EBD3"/></linearGradient></defs>
+<rect width="640" height="480" fill="url(#bg)"/>
+<circle cx="540" cy="90" r="120" fill="#fff" opacity=".35"/><circle cx="90" cy="420" r="150" fill="#fff" opacity=".25"/>
+<polygon points="70,360 130,230 190,360" fill="#7ED6B5"/><polygon points="500,360 560,215 620,360" fill="#7ED6B5"/>
+<circle cx="520" cy="96" r="38" fill="#FFF3B0"/>
+<ellipse cx="320" cy="372" rx="260" ry="26" fill="#1E1B3A" opacity=".12"/>
+<polygon points="320,100 118,362 522,362" fill="#00B894"/><polygon points="320,100 320,362 522,362" fill="#00A080"/>
+<polygon points="320,214 262,362 378,362" fill="#0B4F43"/><polygon points="320,214 320,362 378,362" fill="#083D34"/>
+<line x1="320" y1="100" x2="320" y2="62" stroke="#1E1B3A" stroke-width="6" stroke-linecap="round"/><polygon points="320,62 356,74 320,86" fill="#FF7675"/>
+<line x1="118" y1="362" x2="70" y2="384" stroke="#1E1B3A" stroke-width="5" stroke-linecap="round"/><line x1="522" y1="362" x2="570" y2="384" stroke="#1E1B3A" stroke-width="5" stroke-linecap="round"/>
+</svg>

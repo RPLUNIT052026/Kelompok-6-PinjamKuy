@@ -205,6 +205,22 @@
     c.style.setProperty('--mx', `${e.clientX - r.left}px`);
     c.style.setProperty('--my', `${e.clientY - r.top}px`);
   });
+  const prog = document.getElementById('progress');
+  addEventListener('scroll', () => {
+    if (!prog) return;
+    const m = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${m > 0 ? Math.min(1, scrollY / m) : 0})`;
+  }, { passive: true });
+  document.addEventListener('pointermove', (e) => {
+    if (reduceMotion || e.pointerType === 'touch') return;
+    const hero = e.target.closest && e.target.closest('.hero');
+    if (!hero) return;
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+    hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    hero.style.setProperty('--sx', `${e.clientX - r.left}px`);
+    hero.style.setProperty('--sy', `${e.clientY - r.top}px`);
+  });
   document.addEventListener('pointerout', (e) => {
     const c = e.target.closest && e.target.closest('.card');
     if (c) { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); }
@@ -223,7 +239,7 @@
       return;
     }
 
-    mount(h('p', { class: 'muted' }, 'Memuat…'));
+    mount(h('div', { class: 'skel-wrap', 'aria-label': 'Memuat' }, h('div', { class: 'skel skel-hero' }), h('div', { class: 'skel-row' }, h('div', { class: 'skel' }), h('div', { class: 'skel' }), h('div', { class: 'skel' }))));
     try {
       const node = await view.fn(...path.match(view.re).slice(1));
       if (token === routeToken) { mount(node); fx(node); }
@@ -286,7 +302,7 @@
     : h('span', { class: 'rating' }, h('span', { class: 'none' }, '☆ Baru')));
 
   function itemCard(it) {
-    return h('a', { class: 'card', href: `#/item/${it.id}` },
+    return h('a', { class: 'card', href: `#/item/${it.id}`, 'data-cat': String(it.nama_kategori || '').toLowerCase() },
       h('div', { class: 'card-img' }, itemImage(it), badge(it.status)),
       h('div', { class: 'card-body' },
         h('span', { class: 'category' }, it.nama_kategori || 'Lainnya'),

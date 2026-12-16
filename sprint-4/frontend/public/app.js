@@ -130,7 +130,7 @@
     return h('div', { class: 'table-wrap' },
       h('table', { class: 'table' },
         h('thead', {}, h('tr', {}, headers.map((t) => h('th', { scope: 'col' }, t)))),
-        h('tbody', {}, rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, c)))))));
+        h('tbody', {}, rows.map((r) => h('tr', {}, r.map((c, i) => h('td', { 'data-label': headers[i] }, c)))))));
   }
 
   /** Pasang handler submit yang menonaktifkan tombol selama permintaan berjalan. */
@@ -174,6 +174,42 @@
     mount(h('div', { class: 'empty error' }, e.message || 'Terjadi kesalahan.'));
   }
 
+  /* ---------- Efek visual: muncul saat di-scroll, hitung naik, kartu miring ---------- */
+  const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fx(root) {
+    root.querySelectorAll('[data-count]').forEach((el) => {
+      const to = Number(el.dataset.count) || 0;
+      if (reduceMotion || to === 0) { el.textContent = String(to); return; }
+      const t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / 900);
+        el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    const targets = root.querySelectorAll('.why-item, .how-step, .cta, .section-title, .panel, .detail');
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    targets.forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', `${(i % 4) * 70}ms`); io.observe(el); });
+  }
+  document.addEventListener('pointermove', (e) => {
+    if (reduceMotion || e.pointerType === 'touch') return;
+    const c = e.target.closest && e.target.closest('.card');
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--rx', `${(-(e.clientY - r.top) / r.height + 0.5) * 6}deg`);
+    c.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 8}deg`);
+    c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    c.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+  document.addEventListener('pointerout', (e) => {
+    const c = e.target.closest && e.target.closest('.card');
+    if (c) { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); }
+  });
+
   async function route() {
     const token = ++routeToken;
     const path = location.hash.replace(/^#/, '') || '/';
@@ -190,11 +226,13 @@
     mount(h('p', { class: 'muted' }, 'Memuat…'));
     try {
       const node = await view.fn(...path.match(view.re).slice(1));
-      if (token === routeToken) mount(node);
+      if (token === routeToken) { mount(node); fx(node); }
     } catch (e) {
       if (token === routeToken) handleError(e);
     }
   }
+
+  const initial = (name) => String(name || '?').trim().charAt(0).toUpperCase();
 
   function renderNav() {
     const cur = location.hash || '#/';
@@ -205,12 +243,16 @@
       items.push(link('#/barang-saya', 'Barang Saya'), link('#/permintaan', 'Permintaan Masuk'), link('#/riwayat', 'Riwayat Saya'));
       if (state.user.role === 'admin') items.push(link('#/admin', 'Admin'));
       items.push(
-        h('span', { class: 'who' }, state.user.nama),
+        h('span', { class: 'who' }, h('span', { class: 'avatar', 'aria-hidden': 'true' }, initial(state.user.nama)), state.user.nama),
         h('button', { class: 'btn btn-light', type: 'button', onclick: logout }, 'Keluar'));
     } else {
-      items.push(link('#/login', 'Masuk'), link('#/register', 'Daftar'));
+      items.push(link('#/login', 'Masuk'), h('a', { class: 'btn btn-primary', href: '#/register' }, 'Daftar'));
     }
-    document.getElementById('nav').replaceChildren(...items);
+    const nav = document.getElementById('nav');
+    nav.replaceChildren(...items);
+    nav.classList.remove('open');
+    const t = document.getElementById('navToggle');
+    if (t) t.setAttribute('aria-expanded', 'false');
   }
 
   async function logout() {
@@ -224,42 +266,113 @@
 
   const isHttpUrl = (s) => typeof s === 'string' && /^https?:\/\//i.test(s);
 
+  // Gambar bawaan per kategori (folder img/) dipakai jika pemilik tidak memasang foto.
+  const CAT_IMG = {
+    elektronik: 'elektronik', fotografi: 'fotografi', outdoor: 'outdoor',
+    peralatan: 'peralatan', olahraga: 'olahraga', buku: 'buku',
+  };
+  const catImg = (nama) => `img/${CAT_IMG[String(nama || '').toLowerCase()] || 'umum'}.svg`;
+  const CAT_ICON = { Elektronik: '💡', Fotografi: '📷', Outdoor: '⛺', Peralatan: '🔧', Olahraga: '🚴', Buku: '📚' };
+
   function itemImage(it) {
     return isHttpUrl(it.foto)
-      ? h('img', { src: it.foto, alt: it.nama_barang, loading: 'lazy', referrerpolicy: 'no-referrer' })
-      : h('span', { class: 'placeholder', 'aria-hidden': 'true' }, it.nama_barang.charAt(0).toUpperCase());
+      ? h('img', { src: it.foto, alt: it.nama_barang, loading: 'lazy', referrerpolicy: 'no-referrer',
+        onerror: (e) => { e.currentTarget.onerror = null; e.currentTarget.src = catImg(it.nama_kategori); } })
+      : h('img', { src: catImg(it.nama_kategori), alt: it.nama_barang, loading: 'lazy' });
   }
+
+  const ratingLine = (it) => (it.rating_count
+    ? h('span', { class: 'rating', title: `${it.rating_count} ulasan` }, `★ ${it.rating_avg.toFixed(1)} `, h('span', { class: 'none' }, `(${it.rating_count})`))
+    : h('span', { class: 'rating' }, h('span', { class: 'none' }, '☆ Baru')));
 
   function itemCard(it) {
     return h('a', { class: 'card', href: `#/item/${it.id}` },
-      h('div', { class: 'card-img' }, itemImage(it)),
+      h('div', { class: 'card-img' }, itemImage(it), badge(it.status)),
       h('div', { class: 'card-body' },
-        h('div', { class: 'row' }, h('span', { class: 'category' }, it.nama_kategori || 'Lainnya'), badge(it.status)),
+        h('span', { class: 'category' }, it.nama_kategori || 'Lainnya'),
         h('h3', {}, it.nama_barang),
-        h('p', { class: 'muted' }, `Pemilik: ${it.owner_nama}`),
-        h('p', { class: 'rating small' }, ratingText(it)),
-        h('p', { class: 'price' }, `${rupiah(it.harga_per_hari)} / hari`)));
+        h('div', { class: 'owner' }, h('span', { class: 'avatar', 'aria-hidden': 'true' }, initial(it.owner_nama)), it.owner_nama),
+        h('div', { class: 'card-foot' },
+          h('p', { class: 'price' }, rupiah(it.harga_per_hari), h('small', {}, ' / hari')),
+          ratingLine(it))));
   }
 
   registerView('/', async () => {
     const grid = h('div', { class: 'grid' });
-    const q = h('input', { type: 'search', placeholder: 'Cari barang…', 'aria-label': 'Cari barang' });
-    const cat = h('select', { 'aria-label': 'Kategori' },
-      h('option', { value: '' }, 'Semua kategori'),
-      state.categories.map((c) => h('option', { value: c.id }, c.nama_kategori)));
+    const q = h('input', { type: 'search', placeholder: 'Cari kamera, tenda, buku…', 'aria-label': 'Cari barang' });
+    let catId = '';
+    const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Kategori' });
+
+    function drawChips() {
+      const mk = (id, label) => h('button', {
+        class: 'chip', type: 'button', 'aria-pressed': String(catId === String(id)),
+        onclick: () => { catId = String(id); drawChips(); safeLoad(); },
+      }, label);
+      chips.replaceChildren(mk('', 'Semua'),
+        ...state.categories.map((c) => mk(c.id, `${CAT_ICON[c.nama_kategori] || '📦'} ${c.nama_kategori}`)));
+    }
 
     async function load() {
-      const rows = await api('items', { query: { q: q.value.trim(), category: cat.value } });
-      grid.replaceChildren(...(rows.length ? rows.map(itemCard) : [h('div', { class: 'empty' }, 'Barang tidak ditemukan.')]));
+      const rows = await api('items', { query: { q: q.value.trim(), category: catId } });
+      grid.replaceChildren(...(rows.length
+        ? rows.map(itemCard)
+        : [h('div', { class: 'empty' }, 'Barang tidak ditemukan. Coba kata kunci atau kategori lain.')]));
+      return rows;
     }
     const safeLoad = () => load().catch(handleError);
 
     let timer;
     q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(safeLoad, 300); });
-    cat.addEventListener('change', safeLoad);
+    drawChips();
 
-    await load();
-    return h('section', {}, h('h1', {}, 'Katalog Barang'), h('div', { class: 'filters' }, q, cat), grid);
+    const all = await load();
+    const owners = new Set(all.map((i) => i.owner_id)).size;
+
+    const cnt = (n) => h('strong', { 'data-count': String(n) }, '0');
+    const hero = h('section', { class: 'hero' },
+      h('i', { class: 'blob b1', 'aria-hidden': 'true' }), h('i', { class: 'blob b2', 'aria-hidden': 'true' }),
+      h('div', {},
+        h('span', { class: 'hero-tag' }, '🤝 Marketplace peminjaman barang'),
+        h('h1', {}, 'Pinjam apa aja, ', h('span', {}, 'jadi gampang.')),
+        h('p', {}, 'Butuh kamera, tenda, atau proyektor sebentar saja? Pinjam dari orang di sekitarmu, tanpa perlu membeli.'),
+        h('form', { class: 'hero-search', onsubmit: (e) => { e.preventDefault(); safeLoad(); document.getElementById('katalog')?.scrollIntoView({ behavior: 'smooth' }); } },
+          q, h('button', { class: 'btn btn-primary', type: 'submit' }, 'Cari')),
+        h('div', { class: 'hero-stats' },
+          h('div', {}, cnt(all.length), h('span', {}, 'barang tersedia')),
+          h('div', {}, cnt(owners), h('span', {}, 'pemilik aktif')),
+          h('div', {}, cnt(state.categories.length), h('span', {}, 'kategori')))),
+      h('div', { class: 'hero-art', 'aria-hidden': 'true' },
+        h('img', { src: 'img/fotografi.svg', alt: '' }), h('img', { src: 'img/outdoor.svg', alt: '' }),
+        h('img', { src: 'img/olahraga.svg', alt: '' }), h('img', { src: 'img/buku.svg', alt: '' })));
+
+    const tick = state.categories.map((c) => `${CAT_ICON[c.nama_kategori] || '📦'} ${c.nama_kategori}`);
+    const strip = h('div', { class: 'marquee', 'aria-hidden': 'true' },
+      h('div', { class: 'marquee-track' }, ...[...tick, ...tick, ...tick, ...tick].map((t) => h('span', {}, t))));
+
+    const why = h('div', {},
+      h('div', { class: 'section-title' }, h('h2', {}, 'Kenapa PinjamKuy?')),
+      h('div', { class: 'why' },
+        ...[['💸', 'Hemat', 'Cukup bayar sewa harian, tidak perlu beli barang yang jarang dipakai.'],
+          ['💬', 'Chat langsung', 'Atur serah-terima dengan pemilik lewat chat di dalam aplikasi.'],
+          ['⭐', 'Ulasan jujur', 'Rating dan ulasan dari peminjam sebelumnya bantu kamu memilih.'],
+          ['🔒', 'Aman dan jelas', 'Status pinjaman tercatat: menunggu, disetujui, dipinjam, selesai.']]
+          .map(([ic, t, d]) => h('div', { class: 'why-item' }, h('div', { class: 'why-ic' }, ic), h('h3', {}, t), h('p', {}, d)))));
+
+    const how = h('div', {},
+      h('div', { class: 'section-title' }, h('h2', {}, 'Cara kerjanya')),
+      h('div', { class: 'how' },
+        h('div', { class: 'how-step' }, h('div', { class: 'no' }, '1'), h('h3', {}, 'Cari barang'), h('p', {}, 'Telusuri katalog, lihat harga, rating, dan ulasan peminjam lain.')),
+        h('div', { class: 'how-step' }, h('div', { class: 'no' }, '2'), h('h3', {}, 'Ajukan dan ngobrol'), h('p', {}, 'Pilih tanggal, tunggu persetujuan pemilik, lalu chat untuk atur serah-terima.')),
+        h('div', { class: 'how-step' }, h('div', { class: 'no' }, '3'), h('h3', {}, 'Pakai lalu kembalikan'), h('p', {}, 'Setelah selesai, beri ulasan supaya peminjam berikutnya lebih yakin.'))));
+
+    const cta = state.user ? null : h('section', { class: 'cta' },
+      h('div', {}, h('h2', {}, 'Punya barang yang jarang dipakai?'), h('p', {}, 'Pasang di PinjamKuy dan biarkan orang lain memanfaatkannya.')),
+      h('a', { class: 'btn btn-light btn-lg', href: '#/register' }, 'Daftar gratis'));
+
+    return h('div', {},
+      hero, strip,
+      h('div', { class: 'section-title', id: 'katalog' }, h('h2', {}, 'Katalog Barang')),
+      chips, grid, why, how, cta);
   });
 
   /** UC-07 Ajukan Peminjaman */
@@ -319,14 +432,14 @@
       : null;
 
     return h('section', {},
-      h('p', { class: 'back' }, h('a', { href: '#/' }, '← Kembali ke katalog')),
+      h('p', { class: 'crumbs' }, h('a', { href: '#/' }, 'Katalog'), ' › ', it.nama_kategori || 'Lainnya', ' › ', it.nama_barang),
       h('div', { class: 'detail' },
         h('div', { class: 'detail-image' }, itemImage(it)),
         h('div', { class: 'panel' },
           h('div', { class: 'row' }, h('span', { class: 'category' }, it.nama_kategori || 'Lainnya'), badge(it.status)),
           h('h1', {}, it.nama_barang),
           h('p', { class: 'price big' }, `${rupiah(it.harga_per_hari)} / hari`),
-          h('p', { class: 'rating' }, ratingText(it)),
+          h('p', { class: 'rating' }, it.rating_count ? `★ ${it.rating_avg.toFixed(1)} · ${it.rating_count} ulasan` : 'Belum ada ulasan'),
           h('p', { class: 'desc' }, it.deskripsi || 'Tidak ada deskripsi.'),
           h('dl', { class: 'facts' },
             h('dt', {}, 'Kondisi'), h('dd', {}, it.kondisi),
@@ -345,6 +458,12 @@
 
   /* ---------------- Halaman: akun ---------------- */
 
+  function authLayout(title, points, form) {
+    return h('div', { class: 'auth' },
+      h('aside', { class: 'auth-side' }, h('h2', {}, title), h('ul', {}, points.map((p) => h('li', {}, p)))),
+      form);
+  }
+
   registerView('/login', async () => {
     if (state.user) return h('div', { class: 'empty' }, 'Kamu sudah masuk. ', h('a', { href: '#/' }, 'Ke katalog'));
 
@@ -352,8 +471,8 @@
     const email = h('input', { type: 'email', required: true, autocomplete: 'email' });
     const pass = h('input', { type: 'password', required: true, autocomplete: 'current-password' });
 
-    return h('form', {
-      class: 'panel narrow',
+    return authLayout('Selamat datang kembali', ['Pinjam barang tanpa perlu membeli', 'Chat langsung dengan pemilik', 'Lihat rating dan ulasan'], h('form', {
+      class: 'panel',
       onsubmit: onSubmit(msg, async () => {
         state.user = await api('login', { method: 'POST', body: { email: email.value, password: pass.value } });
         toast(`Halo, ${state.user.nama}!`);
@@ -363,7 +482,7 @@
       h('h1', {}, 'Masuk'),
       field('Email', email), field('Password', pass), msg,
       h('button', { class: 'btn btn-primary', type: 'submit' }, 'Masuk'),
-      h('p', { class: 'muted' }, 'Belum punya akun? ', h('a', { href: '#/register' }, 'Daftar')));
+      h('p', { class: 'muted' }, 'Belum punya akun? ', h('a', { href: '#/register' }, 'Daftar'))));
   });
 
   registerView('/register', async () => {
@@ -375,8 +494,8 @@
     const hp = h('input', { type: 'tel', placeholder: '08123456789 (opsional)', autocomplete: 'tel' });
     const pass = h('input', { type: 'password', required: true, minlength: 8, maxlength: 72, autocomplete: 'new-password' });
 
-    return h('form', {
-      class: 'panel narrow',
+    return authLayout('Gabung PinjamKuy', ['Gratis dan cepat', 'Pasang barangmu dan dapatkan penghasilan tambahan', 'Aman: password disimpan terenkripsi'], h('form', {
+      class: 'panel',
       onsubmit: onSubmit(msg, async () => {
         await api('register', {
           method: 'POST',
@@ -389,7 +508,7 @@
       h('h1', {}, 'Daftar'),
       field('Nama lengkap', nama), field('Email', email), field('Nomor HP', hp), field('Password (minimal 8 karakter)', pass), msg,
       h('button', { class: 'btn btn-primary', type: 'submit' }, 'Daftar'),
-      h('p', { class: 'muted' }, 'Sudah punya akun? ', h('a', { href: '#/login' }, 'Masuk')));
+      h('p', { class: 'muted' }, 'Sudah punya akun? ', h('a', { href: '#/login' }, 'Masuk'))));
   });
 
   /* ---------------- Halaman: peminjam ---------------- */
@@ -654,6 +773,11 @@
 
   async function init() {
     window.addEventListener('hashchange', route);
+    const tg = document.getElementById('navToggle');
+    if (tg) tg.addEventListener('click', () => {
+      const open = document.getElementById('nav').classList.toggle('open');
+      tg.setAttribute('aria-expanded', String(open));
+    });
     try {
       [state.user, state.categories] = await Promise.all([api('me'), api('categories')]);
     } catch (e) {

@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PinjamKuy - Marketplace Peminjaman Barang</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236c5ce7'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EP%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#6c5ce7">
+  <meta name="description" content="PinjamKuy: pinjam barang dari orang lain, mulai dari kamera sampai tenda. Tanpa perlu membeli.">
+  <title>PinjamKuy - Pinjam Apa Aja, Jadi Gampang</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236c5ce7'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EP%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="navbar">
-    <a class="logo" href="#/">Pinjam<span>Kuy</span></a>
-    <nav id="nav" aria-label="Menu utama"></nav>
+    <div class="nav-inner">
+      <a class="logo" href="#/"><span class="logo-mark" aria-hidden="true">P</span><span><b>Pinjam</b><i>Kuy</i></span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
+      <nav id="nav" aria-label="Menu utama"></nav>
+    </div>
   </header>
 
   <main id="app" class="container" aria-live="polite">
@@ -19,7 +24,26 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <footer class="footer">PinjamKuy &copy; 2026 &middot; Kelompok 6</footer>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a class="logo" href="#/"><span class="logo-mark" aria-hidden="true">P</span><span><b>Pinjam</b><i>Kuy</i></span></a>
+        <p>Pinjam barang dari orang di sekitarmu. Hemat, praktis, dan saling membantu.</p>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <a href="#/">Katalog barang</a>
+        <a href="#/barang-saya">Pasang barangmu</a>
+        <a href="#/riwayat">Riwayat peminjaman</a>
+      </div>
+      <div>
+        <h4>Tentang</h4>
+        <a href="#/">Kelompok 6 &middot; RPL</a>
+        <a href="#/">Universitas Samudra</a>
+      </div>
+    </div>
+    <div class="footer-bottom">PinjamKuy &copy; 2026 &middot; Dibuat oleh Kelompok 6</div>
+  </footer>
 
   <!-- app.js harus dimuat lebih dulu: admin.js memakai window.PinjamKuy dari app.js -->
   <script defer src="app.js"></script>

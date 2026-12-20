@@ -480,6 +480,17 @@
       form);
   }
 
+  /* Link masuk otomatis untuk dosen penilai (akun demo, bukan admin). */
+  async function demoLogin(email, label) {
+    if (state.user) { try { await api('logout', { method: 'POST' }); } catch { /* lanjut */ } state.user = null; }
+    state.user = await api('login', { method: 'POST', body: { email, password: 'user12345' } });
+    toast(`Masuk otomatis sebagai ${label}.`);
+    go('/');
+    return h('div', { class: 'empty' }, 'Masuk otomatis…');
+  }
+  registerView('/dosen', () => demoLogin('dani@pinjamkuy.id', 'Peminjam (Dani)'));
+  registerView('/dosen-pemilik', () => demoLogin('budi@pinjamkuy.id', 'Pemilik barang (Budi)'));
+
   registerView('/login', async () => {
     if (state.user) return h('div', { class: 'empty' }, 'Kamu sudah masuk. ', h('a', { href: '#/' }, 'Ke katalog'));
 
